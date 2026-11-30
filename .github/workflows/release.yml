@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Keep it at the package's minimum Unity version (package.json "unity"); the Installer project is saved with it.
   INSTALLER_UNITY_VERSION: 2022.3.62f3
 
 jobs:
@@ -137,6 +138,9 @@ jobs:
             Library-Unity-Installer-${{ env.INSTALLER_UNITY_VERSION }}-
 
       - name: Test Unity Installer (EditMode)
+        # Pinned: v4.4.0 (what @v4 points to) looks up the newest game-ci/cli through an unauthenticated GitHub API
+        # call that fails with 403 under the shared rate limit. Fixed by game-ci/unity-test-runner#332, unreleased
+        # as of 2026-11-24: move to the first 4.4.x that includes it.
         uses: game-ci/unity-test-runner@v4.3.2
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -199,7 +203,7 @@ jobs:
   # signed UPM tarball (see docs/openupm-signing.md for the blocking-semantics
   # rationale).
   #
-  # Required repo secrets (configure via `gh secret set --repo YOUR_GITHUB_USERNAME/YOUR_REPO <NAME>`):
+  # Required repo secrets (configure via `gh secret set --repo Saesentsessis/Unity-MeshGen <NAME>`):
   #   - UPM_SERVICE_ACCOUNT_KEY_ID
   #   - UPM_SERVICE_ACCOUNT_KEY_SECRET
   #   - UPM_ORG_ID
@@ -296,6 +300,8 @@ jobs:
             projectPath: "./Unity-Tests/2023.2.22f1"
           - unityVersion: "6000.3.1f1"
             projectPath: "./Unity-Tests/6000.3.1f1"
+          - unityVersion: "6000.6.1f1"
+            projectPath: "./Unity-Tests/6000.6.1f1"
         testMode: [editmode, playmode, standalone]
     uses: ./.github/workflows/test_unity_plugin.yml
     with:
