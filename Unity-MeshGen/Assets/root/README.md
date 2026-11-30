@@ -26,6 +26,8 @@
 |--------------------|----------------------------------|------------------------------------------------------|
 | Hollow Cone        | `HollowConeMeshDescriptor`       | `MeshGenerator.CreateHollowConeMeshDescriptor`       |
 | Hollow Half-sphere | `HollowHalfSphereMeshDescriptor` | `MeshGenerator.CreateHollowHalfSphereMeshDescriptor` |
+| Banded Sphere      | `BandedSphereMeshDescriptor`     | `MeshGenerator.CreateBandedSphereMeshDescriptor`     |
+| Octahedron Sphere  | `OctahedronSphereMeshDescriptor` | `MeshGenerator.CreateOctahedronSphereMeshDescriptor` |
 
 > [!NOTE]
 > Any shape descriptor that has `Hollow` prefix in it comes with a hole. For example, a cone
@@ -97,6 +99,18 @@ var descriptor = MeshGenerator.CreateHollowHalfSphereMeshDescriptor(bands);
 
 // Then you can generate mesh or mesh data using the examples provided above...
 var mesh = descriptor.CreateMesh();
+```
+
+The banded sphere takes the same bands: it is the half-sphere and its reflection through the centre, closed, so
+opposite views of it match.
+The octahedron sphere subdivides an octahedron instead: `resolution` vertices are added inside each of its edges, and
+every vertex is moved onto the sphere by one of two mappings. `CubicWarp` gives the most even edge lengths with a few
+multiplies per vertex; `EqualArea` gives every triangle the same area on the sphere.
+
+```csharp
+// 4 * 4^2 + 2 = 66 vertices, 128 triangles (resolution 3: 4 segments per octahedron edge)
+var sphere = MeshGenerator.CreateOctahedronSphereMeshDescriptor(3, OctahedronSphereMapping.CubicWarp);
+var sphereMesh = sphere.GenerateMesh();
 ```
 
 ## Vertex Data
@@ -182,7 +196,7 @@ Or manually add the scoped registry to your `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.saesentsessis.unity-meshgen": "0.2.0"
+    "com.saesentsessis.unity-meshgen": "0.3.0"
   },
   "scopedRegistries": [
     {
@@ -199,7 +213,7 @@ Or manually add the scoped registry to your `Packages/manifest.json`:
 ### Method 2: Unity package installer
 
 1. Download the latest `.unitypackage` from [GitHub Releases page](https://github.com/Saesentsessis/Unity-MeshGen/releases).
-   - _Direct Link:_ [Unity-MeshGen-Installer.unitypackage](https://github.com/Saesentsessis/Unity-MeshGen/releases/download/0.2.0/Unity-MeshGen-Installer.unitypackage)
+   - _Direct Link:_ [Unity-MeshGen-Installer.unitypackage](https://github.com/Saesentsessis/Unity-MeshGen/releases/download/0.3.0/Unity-MeshGen-Installer.unitypackage)
 2. Import the downloaded package into your Unity project.
 3. The installer will automatically configure OpenUPM in your `manifest.json` file and install the package dependencies.
 
@@ -215,7 +229,7 @@ Or manually add the scoped registry to your `Packages/manifest.json`:
 You can specify exact release version of this package like this:
 
 ```
-https://github.com/Saesentsessis/Unity-MeshGen.git?path=Unity-MeshGen/Assets/root#0.2.0
+https://github.com/Saesentsessis/Unity-MeshGen.git?path=Unity-MeshGen/Assets/root#0.3.0
 ```
 
 ## License

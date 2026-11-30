@@ -87,6 +87,36 @@ namespace Saesentsessis.MeshGeneration.Tests.Editor
 			}
 		}
 
+		/// <summary>
+		/// Every edge joins exactly two triangles: the mesh has no holes and no fins.
+		/// </summary>
+		public static void Closed(IReadOnlyList<int> indices)
+		{
+			foreach (var (edge, uses) in EdgeUseCounts(indices))
+				Assert.AreEqual(2, uses, $"Edge {edge} is used by {uses} triangles.");
+		}
+
+		/// <summary>
+		/// Every triangle's normal (right-handed, in index order) points away from the origin.
+		/// </summary>
+		public static void FacesOutwards(IReadOnlyList<float3> vertices, IReadOnlyList<int> indices)
+		{
+			for (var t = 0; t < indices.Count / 3; t++)
+			{
+				var centroid = (vertices[indices[t * 3]] + vertices[indices[t * 3 + 1]] + vertices[indices[t * 3 + 2]]) / 3f;
+				Assert.Greater(math.dot(Normal(vertices, indices, t), centroid), 0f, $"Triangle {t} faces the centre.");
+			}
+		}
+
+		/// <summary>
+		/// Every vertex lies on the unit sphere.
+		/// </summary>
+		public static void OnUnitSphere(IReadOnlyList<float3> vertices, float tolerance)
+		{
+			for (var i = 0; i < vertices.Count; i++)
+				Assert.AreEqual(1f, math.length(vertices[i]), tolerance, $"Vertex {i} ({vertices[i]}): distance from the centre");
+		}
+
 		public static float3[] Vertices(Mesh mesh)
 		{
 			var source = mesh.vertices;
