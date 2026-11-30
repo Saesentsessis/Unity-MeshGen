@@ -26,6 +26,8 @@
 |--------------------|----------------------------------|------------------------------------------------------|
 | Hollow Cone        | `HollowConeMeshDescriptor`       | `MeshGenerator.CreateHollowConeMeshDescriptor`       |
 | Hollow Half-sphere | `HollowHalfSphereMeshDescriptor` | `MeshGenerator.CreateHollowHalfSphereMeshDescriptor` |
+| Banded Sphere      | `BandedSphereMeshDescriptor`     | `MeshGenerator.CreateBandedSphereMeshDescriptor`     |
+| Octahedron Sphere  | `OctahedronSphereMeshDescriptor` | `MeshGenerator.CreateOctahedronSphereMeshDescriptor` |
 
 > [!NOTE]
 > Any shape descriptor that has `Hollow` prefix in it comes with a hole. For example, a cone
@@ -97,6 +99,18 @@ var descriptor = MeshGenerator.CreateHollowHalfSphereMeshDescriptor(bands);
 
 // Then you can generate mesh or mesh data using the examples provided above...
 var mesh = descriptor.CreateMesh();
+```
+
+The banded sphere takes the same bands: it is the half-sphere and its reflection through the centre, closed, so
+opposite views of it match.
+The octahedron sphere subdivides an octahedron instead: `resolution` vertices are added inside each of its edges, and
+every vertex is moved onto the sphere by one of two mappings. `CubicWarp` gives the most even edge lengths with a few
+multiplies per vertex; `EqualArea` gives every triangle the same area on the sphere.
+
+```csharp
+// 4 * 4^2 + 2 = 66 vertices, 128 triangles (resolution 3: 4 segments per octahedron edge)
+var sphere = MeshGenerator.CreateOctahedronSphereMeshDescriptor(3, OctahedronSphereMapping.CubicWarp);
+var sphereMesh = sphere.GenerateMesh();
 ```
 
 ## Vertex Data

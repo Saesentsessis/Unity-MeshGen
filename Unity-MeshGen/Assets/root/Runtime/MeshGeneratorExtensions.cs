@@ -13,5 +13,13 @@ namespace Saesentsessis.MeshGeneration
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Mesh GenerateMesh(ref this HollowHalfSphereMeshDescriptor descriptor)
 			=> MeshGenerator.CreateHollowHalfSphereMesh(in descriptor);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Mesh GenerateMesh(ref this BandedSphereMeshDescriptor descriptor)
+			=> MeshGenerator.CreateBandedSphereMesh(in descriptor);
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Mesh GenerateMesh(ref this OctahedronSphereMeshDescriptor descriptor)
+			=> MeshGenerator.CreateOctahedronSphereMesh(in descriptor);
 	}
 }
